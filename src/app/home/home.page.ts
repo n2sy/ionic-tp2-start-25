@@ -1,4 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { GestionCourse } from '../services/gestion-course';
+import { Course } from '../models/course.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
@@ -7,7 +10,10 @@ import { Component } from '@angular/core';
   standalone: false,
 })
 export class HomePage {
+  tabCourses: Course[] = [];
+  private courseService = inject(GestionCourse);
 
-  constructor() {}
-
+  ngOnInit() {
+    this.tabCourses = this.courseService.getAllCourses();
+  }
 }

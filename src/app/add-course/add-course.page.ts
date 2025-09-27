@@ -4,12 +4,10 @@ import { Component, OnInit } from '@angular/core';
   selector: 'app-add-course',
   templateUrl: './add-course.page.html',
   styleUrls: ['./add-course.page.scss'],
+  standalone: false,
 })
 export class AddCoursePage implements OnInit {
+  constructor() {}
 
-  constructor() { }
-
-  ngOnInit() {
-  }
-
+  ngOnInit() {}
 }
